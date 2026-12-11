@@ -28,7 +28,7 @@ packages:
 Install the plugin.
 
 ```
-composer require joachim-n/composer-manifest
+composer require dimitriskr/composer-manifest
 ```
 
 Whenever packages are installed, updated, or removed, the plugin will update the
