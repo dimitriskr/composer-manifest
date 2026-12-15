@@ -76,7 +76,7 @@ class Plugin implements PluginInterface, EventSubscriberInterface, Capable {
     if ($event->getCommandName() === 'validate') {
       if ($this->composer) {
         $config = $this->composer->getConfig();
-        $validateManifest = $config ? filter_var($config->get('validate-manifest'), FILTER_VALIDATE_BOOLEAN) : TRUE;
+        $validateManifest = filter_var($config->get('validate-manifest') ?? TRUE, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE) ?? TRUE;
         if (!$validateManifest) {
           return;
         }
